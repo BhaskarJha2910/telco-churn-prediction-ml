@@ -1,0 +1,49 @@
+# Telco Customer Churn Prediction
+
+---
+
+## Project Overview
+This project is an end-to-end data analysis and machine learning project focused on predicting customer churn for a telecommunications company. The primary goal is to identify the key drivers of churn and build a reliable classification model that can predict which customers are at high risk of leaving. This allows the business to implement targeted retention strategies, which are more cost-effective than acquiring new customers.
+
+---
+
+## Process Workflow
+The project follows a structured data science workflow:
+1.  **Data Cleaning & Exploratory Data Analysis (EDA):** The dataset was loaded, inspected for quality, and cleaned. EDA was performed to uncover initial patterns, correlations, and distributions of key features related to churn.
+2.  **Feature Engineering & Preprocessing:** Categorical features were converted into a numerical format using one-hot encoding, and all numerical features were scaled using `StandardScaler` to prepare the data for modeling.
+3.  **Model Building:** Four different classification models were trained and evaluated to find the best performer:
+    * Logistic Regression
+    * Decision Tree Classifier
+    * Random Forest Classifier
+    * XGBoost Classifier
+4.  **Model Evaluation:** Models were compared based on key metrics including **Accuracy**, **Recall**, and **F1-Score**. Recall was prioritized due to the business cost associated with failing to identify a customer who is about to churn.
+5.  **Conclusion & Recommendations:** The results were interpreted to provide actionable business insights and recommendations.
+
+---
+
+## Final Model Selection
+After a comparative analysis, the **Logistic Regression model** was selected as the champion model. It offered the best balance of performance and interpretability, achieving:
+* **Accuracy:** 80.6%
+* **Recall (for Churn class):** 55.6%
+* **F1-Score (for Churn class):** 60.4%
+
+The high interpretability of Logistic Regression allows us to understand exactly *why* the model makes its predictions, which is crucial for deriving business value.
+
+---
+
+## Key Findings & Business Recommendations
+The model's coefficients revealed the most significant factors influencing customer churn.
+
+### Key Drivers of Churn:
+* **Contract Type:** A **month-to-month contract** is the single strongest predictor of a customer leaving.
+* **Internet Service:** Customers with **Fiber Optic internet** showed a higher tendency to churn, suggesting potential price sensitivity or service issues.
+* **Payment Method:** Using an **electronic check** was also positively correlated with churn.
+
+### Key Drivers of Retention:
+* **Tenure:** Long **tenure** is the strongest indicator of customer loyalty.
+* **Contract Type:** A **two-year contract** significantly decreases the likelihood of churn.
+
+---
+
+## Recommendations for the Business:
+1.  **Target Month-to-Month Customers:** Launch a targeted campaign for customers on month-to-month contracts, offering a small, one-time discount to upgrade to a one or two-year plan.
